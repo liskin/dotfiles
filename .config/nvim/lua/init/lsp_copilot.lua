@@ -59,10 +59,6 @@ require('vim.lsp._capability').all.inline_completion.handler = (function(orig)
 ---@diagnostic disable-next-line: undefined-field
 end)(require('vim.lsp._capability').all.inline_completion.handler)
 
-local function longest_common_prefix(s1, s2)
-	return s1:sub(1, vim.iter(vim.fn.range(math.min(#s1, #s2))):find(function(i) return s1:byte(i + 1) ~= s2:byte(i + 1) end))
-end
-
 local function on_accept_word(item)
 	if type(item.insert_text) == "string" and item.range then
 		local current_lines = vim.api.nvim_buf_get_text(
@@ -80,8 +76,8 @@ local function on_accept_word(item)
 		-- seems to always use \n anyway
 		local current_text = table.concat(current_lines, '\n')
 
-		local prefix = longest_common_prefix(current_text, item.insert_text)
-		local new_text = item.insert_text:sub(#prefix + 1)
+		local prefix = item.insert_text:sub(1, #current_text) -- same as current_text (usually? always?)
+		local new_text = item.insert_text:sub(#current_text + 1)
 		local word = string.match(new_text, "%s*[^%s]+%s?")
 		if word then
 			item.insert_text = prefix .. word
