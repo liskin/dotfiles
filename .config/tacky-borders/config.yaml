@@ -1,0 +1,73 @@
+watch_config_changes: True
+
+global:
+  border_width: 2
+  border_offset: -2
+  border_radius: Square
+  border_z_order: AboveWindow
+
+  follow_native_border: True
+
+  initialize_delay: 0
+  unminimize_delay: 0
+
+  active_color: "#ff0000"
+  inactive_color: "#888888"
+
+  komorebi_colors:
+    enabled: False
+  animations:
+    enabled: False
+  effects:
+    enabled: False
+
+
+# Per-application configuration overrides
+window_rules:
+  - match: Class
+    name: "Windows.UI.Core.CoreWindow"
+    enabled: False
+
+  - match: Class
+    name: "XamlExplorerHostIslandWindow"
+    enabled: False
+
+  - match: Process
+    name: "tacky-borders"
+    enabled: False
+
+  - match: Process
+    name: "zebar"
+    enabled: False
+
+  - match: Title
+    name: "komorebi-bar"
+    enabled: False
+
+  - match: Title
+    name: "keyviz"
+    enabled: False
+
+  - match: Title
+    name: "Picture-in-Picture"
+    enabled: False
+
+  - match: Process
+    name: "seelen-ui"
+    enabled: False
+
+  - match: Class
+    name: "RAIL_WINDOW"
+    enabled: False
+
+  # Example rule:
+  # - match: Class                   # Match based on Class, Title, or Process
+  #   name: "MozillaWindowClass"     # Class/title/process name to match
+  #   strategy: Equals               # Matching strategy: Equals, Contains, or Regex (default: Equals)
+  #   enabled: True                  # Enable border initialization: True, False, or Auto (default: Auto)
+  #
+  # NOTE:
+  #   - Any option in the global config can also be defined in window_rules.
+  #   - If not defined in a rule, settings will fall back to global config values.
+  #   - Setting 'border enabled' to True forces its initialization, but not necessarily its visibility.
+  #     If the border still isn't visible, try setting 'follow_native_border' to False.
