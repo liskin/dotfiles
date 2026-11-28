@@ -20,8 +20,8 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 
 ; Win+Q - reload
 #q:: {
-	Reload
-
 	; trigger tacky-borders reload as it keeps losing borders on some windows
 	Run EnvGet("USERPROFILE") "\bin\tacky-borders.exe.lnk reload"
+
+	Reload
 }
