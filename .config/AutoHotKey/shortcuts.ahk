@@ -34,11 +34,6 @@
 #s::FocusMonitor(2)
 #d::FocusMonitor(3)
 
-; Ctrl+Win+a/s/d - alternative shortcut for the original Windows shortcuts
-^#a::Send "#a"
-^#s::Send "#s"
-^#d::Send "#d"
-
 ; Win+J/K - next/prev window on current screen
 #j::CycleWindows(1)
 #k::CycleWindows(-1)
@@ -85,6 +80,15 @@
 !F11::VD.goToDesktopNum(11, false)
 !F12::VD.goToDesktopNum(12, false)
 
+; Win+N - previous workspace
+PreviousDesktopNum := 1
+VD.RegisterDesktopNotifications()
+VD.DefineProp("CurrentVirtualDesktopChanged", {Call:CurrentVirtualDesktopChanged})
+CurrentVirtualDesktopChanged(OldNum, NewNum) {
+	global PreviousDesktopNum := OldNum
+}
+#n::VD.goToDesktopNum(PreviousDesktopNum, false)
+
 ; Win+L - can't remap? :-(
 ; Win+; - lock screen
 #;::DllCall("LockWorkStation")
@@ -125,3 +129,9 @@
 #HotIf WinActive("ahk_group Terminals")
 +End::Send "+{Insert}"
 #HotIf
+
+; Ctrl+Win+a/s/d/n - alternative shortcut for the original Windows shortcuts
+^#a::Send "#a"
+^#s::Send "#s"
+^#d::Send "#d"
+^#n::Send "#n"
