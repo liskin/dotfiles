@@ -60,11 +60,7 @@ require('vim.lsp._capability').all.inline_completion.handler = (function(orig)
 end)(require('vim.lsp._capability').all.inline_completion.handler)
 
 local function longest_common_prefix(s1, s2)
-	local prefix = 0
-	while prefix < #s1 and prefix < #s2 and s1[prefix + 1] == s2[prefix + 1] do
-		prefix = prefix + 1
-	end
-	return s1:sub(1, prefix)
+	return s1:sub(1, vim.iter(vim.fn.range(math.min(#s1, #s2))):find(function(i) return s1:byte(i + 1) ~= s2:byte(i + 1) end))
 end
 
 local function on_accept_word(item)
