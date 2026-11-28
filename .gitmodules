@@ -313,3 +313,6 @@
 [submodule ".config/AutoHotKey/deps/Acc-v2"]
 	path = .config/AutoHotKey/deps/Acc-v2
 	url = https://github.com/Descolada/Acc-v2
+[submodule ".config/AutoHotKey/deps/VD.ahk"]
+	path = .config/AutoHotKey/deps/VD.ahk
+	url = https://github.com/FuPeiJiang/VD.ahk

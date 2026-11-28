@@ -71,7 +71,19 @@
 +#9::SwapWindowWith(9)
 +#0::SwapWindowWith(10)
 
-; TODO: Alt-F1 - workspace 1, ...
+; Alt+F1/F2/F3/… - workspace 1, 2, 3, …
+!F1::VD.goToDesktopNum(1, false)
+!F2::VD.goToDesktopNum(2, false)
+!F3::VD.goToDesktopNum(3, false)
+!F4::VD.goToDesktopNum(4, false)
+!F5::VD.goToDesktopNum(5, false)
+!F6::VD.goToDesktopNum(6, false)
+!F7::VD.goToDesktopNum(7, false)
+!F8::VD.goToDesktopNum(8, false)
+!F9::VD.goToDesktopNum(9, false)
+!F10::VD.goToDesktopNum(10, false)
+!F11::VD.goToDesktopNum(11, false)
+!F12::VD.goToDesktopNum(12, false)
 
 ; Win+L - can't remap? :-(
 ; Win+; - lock screen
