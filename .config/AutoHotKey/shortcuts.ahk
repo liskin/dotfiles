@@ -80,6 +80,31 @@
 !F11::VD.goToDesktopNum(11, false)
 !F12::VD.goToDesktopNum(12, false)
 
+; Ctrl+F1/F2/F3/… - move window to workspace 1, 2, 3, …
+^F1::moveToDesktopNum(1)
+^F2::moveToDesktopNum(2)
+^F3::moveToDesktopNum(3)
+^F4::moveToDesktopNum(4)
+^F5::moveToDesktopNum(5)
+^F6::moveToDesktopNum(6)
+^F7::moveToDesktopNum(7)
+^F8::moveToDesktopNum(8)
+^F9::moveToDesktopNum(9)
+^F10::moveToDesktopNum(10)
+^F11::moveToDesktopNum(11)
+^F12::moveToDesktopNum(12)
+
+moveToDesktopNum(N) {
+	w := WinExist("A")
+	if !w
+		return
+
+	; less flicker than VD.MoveWindowToDesktopNum(…).follow()
+	VD.goToDesktopNum(N, false)
+	VD.MoveWindowToCurrentDesktop(w)
+	WinMoveTop(w)
+}
+
 ; Win+N - previous workspace
 PreviousDesktopNum := 1
 VD.RegisterDesktopNotifications()
