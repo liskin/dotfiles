@@ -1,5 +1,8 @@
 #Requires AutoHotkey v2.0
 
+; run at higher priority
+ProcessSetPriority "H"
+
 ; fix DPI scaling issues (mouse/window pos/size)
 DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 
