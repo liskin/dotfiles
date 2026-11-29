@@ -8,52 +8,64 @@
 @-moz-document url-prefix("https://outlook.office.com/calendar/"), url-prefix("https://outlook.office.com.mcas.ms/calendar/"), url-prefix("https://outlook.cloud.microsoft/calendar/") {
 
 	/* animate collapsing */
-	:is(#o365header, div[aria-label="Ribbon"], #LeftRail) { transition: height 0.3s, width 0.3s; }
+	:is(#OwaTitleBar, div[aria-label="Ribbon"], #LeftRail) { transition: height 0.3s, width 0.3s; }
 	#LeftRail { width: 48px; }
 
 	/* vertically collapse top bars */
-	:root:has(#o365header:not(:hover)):has(#LeftRail:not(:hover)):has(div[aria-label="Ribbon"]:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
-	:is(#o365header, div[aria-label="Ribbon"]) {
+	:root:has(#OwaTitleBar:not(:hover)):has(#LeftRail:not(:hover)):has(div[aria-label="Ribbon"]:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
+	:is(#OwaTitleBar, div[aria-label="Ribbon"]) {
 		height: 4px;
 	}
 
 	/* horizontally collapse left bar */
-	:root:has(#o365header:not(:hover)):has(#LeftRail:not(:hover)):has(div[aria-label="Ribbon"]:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
+	:root:has(#OwaTitleBar:not(:hover)):has(#LeftRail:not(:hover)):has(div[aria-label="Ribbon"]:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
 	:is(#LeftRail) {
 		width: 4px;
 	}
 
 	/* fix collapsibility */
-	:is(#o365header, div[aria-label="Ribbon"], #LeftRail) { overflow: hidden !important; }
+	:is(#OwaTitleBar, div[aria-label="Ribbon"], #LeftRail) { overflow: hidden !important; }
 	div[aria-label="Ribbon"] > div[style] { position: unset !important; width: unset !important; }
 	#LeftRail + div { width: auto; flex: 1; }
+
+	/* fix floating sidebar (narrow layout) */
+	div#fluent-default-layer-host div.ms-Panel.is-open {
+		left: 0;
+		&::before {
+			content: "❌";
+			text-align: center;
+			line-height: 48px;
+		}
+	}
 
 }
 
 @-moz-document url-prefix("https://outlook.office.com/mail/"), url-prefix("https://outlook.office.com.mcas.ms/mail/"), url-prefix("https://outlook.cloud.microsoft/mail/") {
 
 	/* animate collapsing */
-	:is(#o365header, #LeftRail) { transition: height 0.3s, width 0.3s; }
+	:is(#OwaTitleBar, #LeftRail) { transition: height 0.3s, width 0.3s; }
 	#LeftRail { width: 48px; }
 
 	/* vertically collapse top bar */
-	:root:has(#o365header:not(:hover)):has(#LeftRail:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
-	:is(#o365header) {
+	:root:has(#OwaTitleBar:not(:hover)):has(#LeftRail:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
+	:is(#OwaTitleBar) {
 		height: 4px;
 	}
 
 	/* horizontally collapse left bar */
-	:root:has(#o365header:not(:hover)):has(#LeftRail:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
+	:root:has(#OwaTitleBar:not(:hover)):has(#LeftRail:not(:hover)):not(:has(button[aria-label="Exit Search" i]))
 	:is(#LeftRail) {
 		width: 4px;
 	}
 
 	/* fix collapsibility */
-	:is(#o365header, #LeftRail) { overflow: hidden !important; }
+	:is(#OwaTitleBar, #LeftRail) { overflow: hidden !important; }
 	#LeftRail + div { width: auto; flex: 1; }
 
 	/* folders pane compact */
-	div[data-app-section="NavigationPane"] > div > div { padding-left: 0; }
-	div[data-app-section="NavigationPane"] div.ms-FocusZone > div { padding-right: 0; }
+	div[data-app-section="NavigationPane"] div.ms-FocusZone > div {
+		padding: 0;
+		scrollbar-gutter: unset;
+	}
 
 }
