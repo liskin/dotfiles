@@ -3,6 +3,7 @@
 // @namespace   https://github.com/liskin/dotfiles/tree/home/src-webextensions
 // @match       https://outlook.office.com/*
 // @match       https://outlook.office.com.mcas.ms/*
+// @match       https://outlook.cloud.microsoft/*
 // @grant       none
 // @version     1
 // ==/UserScript==

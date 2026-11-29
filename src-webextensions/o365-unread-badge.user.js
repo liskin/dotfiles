@@ -3,6 +3,7 @@
 // @namespace   https://github.com/liskin/dotfiles/tree/home/src-webextensions
 // @match       https://outlook.office.com/mail/*
 // @match       https://outlook.office.com.mcas.ms/mail/*
+// @match       https://outlook.cloud.microsoft/mail/*
 // @grant       none
 // @version     1
 // @require     https://cdn.jsdelivr.net/gh/ejci/favico.js/favico.js
