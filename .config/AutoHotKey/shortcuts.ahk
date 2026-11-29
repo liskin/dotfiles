@@ -67,52 +67,35 @@
 +#0::SwapWindowWith(10)
 
 ; Alt+F1/F2/F3/… - workspace 1, 2, 3, …
-!F1::VD.goToDesktopNum(1, false)
-!F2::VD.goToDesktopNum(2, false)
-!F3::VD.goToDesktopNum(3, false)
-!F4::VD.goToDesktopNum(4, false)
-!F5::VD.goToDesktopNum(5, false)
-!F6::VD.goToDesktopNum(6, false)
-!F7::VD.goToDesktopNum(7, false)
-!F8::VD.goToDesktopNum(8, false)
-!F9::VD.goToDesktopNum(9, false)
-!F10::VD.goToDesktopNum(10, false)
-!F11::VD.goToDesktopNum(11, false)
-!F12::VD.goToDesktopNum(12, false)
+!F1::VD.GoToDesktopNum(1, false)
+!F2::VD.GoToDesktopNum(2, false)
+!F3::VD.GoToDesktopNum(3, false)
+!F4::VD.GoToDesktopNum(4, false)
+!F5::VD.GoToDesktopNum(5, false)
+!F6::VD.GoToDesktopNum(6, false)
+!F7::VD.GoToDesktopNum(7, false)
+!F8::VD.GoToDesktopNum(8, false)
+!F9::VD.GoToDesktopNum(9, false)
+!F10::VD.GoToDesktopNum(10, false)
+!F11::VD.GoToDesktopNum(11, false)
+!F12::VD.GoToDesktopNum(12, false)
 
 ; Ctrl+F1/F2/F3/… - move window to workspace 1, 2, 3, …
-^F1::moveToDesktopNum(1)
-^F2::moveToDesktopNum(2)
-^F3::moveToDesktopNum(3)
-^F4::moveToDesktopNum(4)
-^F5::moveToDesktopNum(5)
-^F6::moveToDesktopNum(6)
-^F7::moveToDesktopNum(7)
-^F8::moveToDesktopNum(8)
-^F9::moveToDesktopNum(9)
-^F10::moveToDesktopNum(10)
-^F11::moveToDesktopNum(11)
-^F12::moveToDesktopNum(12)
-
-moveToDesktopNum(N) {
-	w := WinExist("A")
-	if !w
-		return
-
-	; less flicker than VD.MoveWindowToDesktopNum(…).follow()
-	VD.goToDesktopNum(N, false)
-	VD.MoveWindowToCurrentDesktop(w)
-	WinMoveTop(w)
-}
+^F1::MoveToDesktopNum(1)
+^F2::MoveToDesktopNum(2)
+^F3::MoveToDesktopNum(3)
+^F4::MoveToDesktopNum(4)
+^F5::MoveToDesktopNum(5)
+^F6::MoveToDesktopNum(6)
+^F7::MoveToDesktopNum(7)
+^F8::MoveToDesktopNum(8)
+^F9::MoveToDesktopNum(9)
+^F10::MoveToDesktopNum(10)
+^F11::MoveToDesktopNum(11)
+^F12::MoveToDesktopNum(12)
 
 ; Win+N - previous workspace
-PreviousDesktopNum := 1
-VD.RegisterDesktopNotifications()
-VD.DefineProp("CurrentVirtualDesktopChanged", {Call:CurrentVirtualDesktopChanged})
-CurrentVirtualDesktopChanged(OldNum, NewNum) {
-	global PreviousDesktopNum := OldNum
-}
-#n::VD.goToDesktopNum(PreviousDesktopNum, false)
+#n::GoToPreviousDesktop()
 
 ; Win+L - can't remap? :-(
 ; Win+; - lock screen

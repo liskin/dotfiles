@@ -6,9 +6,12 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
 ; deps
 #Include "lib/Acc.ahk"
 #Include "lib/VD.ahk"
+
+; lib
+#Include "lib/desktop.ahk"
 #Include "lib/groups.ahk"
-#Include "lib/with.ahk"
 #Include "lib/win.ahk"
+#Include "lib/with.ahk"
 
 ; hotkeys
 #Include "caps_lock.ahk"
