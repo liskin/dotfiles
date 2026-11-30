@@ -7,7 +7,6 @@
 ; Win+M - minimise active
 ; Shift+Win+M - minimise all
 #m::WinMinimize "A"
-+#m::#m
 ; TODO: bind minimise to something else - Win+M in xmonad is mirror layout
 
 ; Win+W - maximise toggle
@@ -138,8 +137,9 @@
 +End::Send "+{Insert}"
 #HotIf
 
-; Ctrl+Win+a/s/d/n - alternative shortcut for the original Windows shortcuts
-^#a::Send "#a"
-^#s::Send "#s"
-^#d::Send "#d"
-^#n::Send "#n"
+; Ctrl+Win+a/s/d/n/m - alternative shortcuts for the original Windows shortcuts
+^#a::Send "#a" ; action center
+^#s::Send "#s" ; start menu search
+^#d::Send "#d" ; display/hide desktop
+^#n::Send "#n" ; notifications & calendar
+^#m::Send "#m" ; minimise all
