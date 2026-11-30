@@ -169,6 +169,25 @@ SwapWindowWith(Index) {
 	_SwapWindow(, Index)
 }
 
+SwapMaster() {
+	if !monitor := GetMonitorByActive(true)
+		return
+
+	wins := WinGetListNormal(monitor)
+	pos := GetPosMap(wins)
+	wins := SortWinsColumnMajor(wins, pos)
+	wins := FilterOutObscuredWins(wins, pos)
+
+	win1 := WinExist("A")
+	win2 := FindMasterWindow(wins, pos)
+	if !win1 || !win2 || win1 = win2
+		return
+
+	WithWinDelay(-1, WinMove, pos[win1].x, pos[win1].y, pos[win1].w, pos[win1].h, win2)
+	WithWinDelay(-1, WinMove, pos[win2].x, pos[win2].y, pos[win2].w, pos[win2].h, win1)
+	WinActivateMouse(win1)
+}
+
 _SwapWindow(Direction?, Index?, ActivateOld?) {
 	if !monitor := GetMonitorByActive(true)
 		return
@@ -212,21 +231,21 @@ _ByDirectionOrIndex(GetCur, L, Direction?, Index?) {
 	}
 }
 
-SortWinsColumnMajor(wins, Pos?) {
+SortWinsColumnMajor(Wins, Pos?) {
 	if !IsSet(Pos)
-		Pos := GetPosMap(wins)
+		Pos := GetPosMap(Wins)
 
 	; TODO: tolerance?
-	InsertionSort(wins, (a, b) => Pos[a].x = Pos[b].x ? Pos[a].y < Pos[b].y : Pos[a].x < Pos[b].x)
-	return wins
+	InsertionSort(Wins, (a, b) => Pos[a].x = Pos[b].x ? Pos[a].y < Pos[b].y : Pos[a].x < Pos[b].x)
+	return Wins
 }
 
-FilterOutObscuredWins(wins, Pos?) {
+FilterOutObscuredWins(Wins, Pos?) {
 	if !IsSet(Pos)
-		Pos := GetPosMap(wins)
+		Pos := GetPosMap(Wins)
 
 	visible := []
-	for win in wins {
+	for win in Wins {
 		winRect := Pos[win]
 
 		obscured := false
@@ -243,6 +262,24 @@ FilterOutObscuredWins(wins, Pos?) {
 			visible.Push(win)
 	}
 	return visible
+}
+
+FindMasterWindow(Wins, Pos?) {
+	if !IsSet(Pos)
+		Pos := GetPosMap(Wins)
+
+	master := false
+	masterSize := 0
+	for win in Wins {
+		winRect := Pos[win]
+		winSize := winRect.w ** 2 + winRect.h ** 2
+		if winSize > masterSize {
+			masterSize := winSize
+			master := win
+		}
+	}
+
+	return master
 }
 
 GetMonitorsRowMajor(Pos?) {

@@ -41,6 +41,9 @@
 +#j::SwapWindowUpDown(1)
 +#k::SwapWindowUpDown(-1)
 
+; Win+Enter - swap with the master (biggest) window
+#Enter::SwapMaster()
+
 ; Win+1/2/3/... - focus window on current screen
 #1::FocusWindow(1)
 #2::FocusWindow(2)
