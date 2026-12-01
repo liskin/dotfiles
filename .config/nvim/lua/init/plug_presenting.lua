@@ -16,6 +16,8 @@ end
 local restore_opts
 
 vim.api.nvim_create_user_command('Present', function()
+	require('lz.n').trigger_load('hop.nvim')
+
 	do
 		local guicursor = vim.o.guicursor
 		local cmdheight = vim.o.cmdheight
