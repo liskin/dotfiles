@@ -42,35 +42,23 @@ vim.api.nvim_create_user_command('Present', function()
 	vim.cmd.Presenting()
 end, {})
 
-local function configure_windows()
-	local st = presenting._state
-	if not st then
-		return
-	end
+local function configure_slide_buffer(_buf, win)
+	vim.wo[win].wrap = false
+	vim.wo[win].conceallevel = 2
+	vim.wo[win].concealcursor = 'n'
+	vim.wo[win].cursorline = true
+	vim.wo[win].winhighlight = table.concat({
+		'NormalFloat:Normal',
+		'@markup.link:UnderlinedAlso',
+		'@markup.raw.block:PresentingMarkupRawBlock',
+	}, ',')
 
-	for _, w in pairs({st.background_win, st.footer_win, st.slide_win}) do
-		if w then
-			vim.wo[w].winhighlight = table.concat({
-				'@markup.link:UnderlinedAlso',
-				'@markup.raw.block:PresentingMarkupRawBlock',
-			}, ',')
-		end
-	end
-
-	local w = st.slide_win
-	if w then
-		vim.wo[w].wrap = false
-		vim.wo[w].conceallevel = 2
-		vim.wo[w].concealcursor = 'n'
-		vim.wo[w].cursorline = true
-
-		local c = vim.api.nvim_win_get_config(w)
-		vim.api.nvim_win_set_config(w, {
-			relative = 'editor',
-			row = 2,
-			col = c.col,
-		})
-	end
+	local c = vim.api.nvim_win_get_config(win)
+	vim.api.nvim_win_set_config(win, {
+		relative = 'editor',
+		row = 2,
+		col = c.col,
+	})
 end
 
 local function quit()
@@ -106,9 +94,7 @@ presenting.setup {
 		['q'] = quit,
 	},
 	configure_slide_buffer = lspconfig.util.add_hook_after(presenting.config.configure_slide_buffer,
-		function(_buf)
-			configure_windows()
-		end),
+		configure_slide_buffer),
 }
 
 presenting.resize = lspconfig.util.add_hook_after(presenting.resize, function()
