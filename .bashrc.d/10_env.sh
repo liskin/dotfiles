@@ -71,14 +71,3 @@ else
 	export VK_ICD_FILENAMES="${VK_ICD_FILENAMES%:}"
 	export __EGL_VENDOR_LIBRARY_FILENAMES="/usr/share/glvnd/egl_vendor.d/50_mesa.json"
 fi
-
-if [ "$COLORTERM" = "rxvt-xpm" ]; then
-	unset COLORTERM
-fi
-
-# if tmux runs in urxvt, use 256 color palette instead of truecolor
-if [ -n "$TMUX" ] && [ "$COLORTERM" = "truecolor" ]; then
-	if [ "$(tmux display-message -p '#{client_termname}' 2>/dev/null)" = rxvt-unicode-256color ]; then
-		unset COLORTERM
-	fi
-fi
