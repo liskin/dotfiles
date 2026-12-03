@@ -23,3 +23,9 @@ WithCoordMode(TargetType, RelativeTo, F, Args*) {
 	return ret
 }
 
+WithDetectHiddenWindows(F, Args*) {
+	saved := A_DetectHiddenWindows, A_DetectHiddenWindows := 1
+	ret := F(Args*)
+	A_DetectHiddenWindows := saved
+	return ret
+}

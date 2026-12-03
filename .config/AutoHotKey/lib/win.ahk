@@ -6,17 +6,17 @@ IsNormalWindow(WinTitle?) {
 		return false
 
 	; Skip windows with no title.
-	if !WinGetTitle()
+	if !WinGetTitle(w)
 		return false
 
 	; Exclude common system and desktop classes.
-	switch WinGetClass() {
+	switch WinGetClass(w) {
 		case "Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd":
 			return false
 	}
 
 	; Skip minimised windows.
-	if WinGetMinMax() = -1
+	if WinGetMinMax(w) = -1
 		return false
 
 	; Skip ToolWindows unless they have an AppWindow style.
@@ -28,10 +28,9 @@ IsNormalWindow(WinTitle?) {
 	if (DllCall("GetWindow", "Ptr", w, "UInt", 4, "Ptr")) ; GW_OWNER = 4
 		return false
 
-	; Unnecessary as long as DetectHiddenWindows is off.
-	;; Skip invisible windows.
-	;if (!DllCall("IsWindowVisible", "Ptr", w))
-	;	return false
+	; Skip invisible windows.
+	if (!DllCall("IsWindowVisible", "Ptr", w))
+		return false
 
 	return true
 }
@@ -283,8 +282,6 @@ FindMasterWindow(Wins, Pos?) {
 }
 
 GetMonitorsRowMajor(Pos?) {
-	; TODO: skip inactive/duplicate/covered monitors
-
 	if !IsSet(Pos)
 		Pos := GetMonitorPosMap()
 

@@ -23,3 +23,25 @@ CurrentVirtualDesktopChanged(OldNum, NewNum) {
 GoToPreviousDesktop() {
 	VD.GoToDesktopNum(PreviousDesktopNum, false)
 }
+
+OnMessage(0x007E, OnMonitorsChange) ; WM_DISPLAYCHANGE
+OnMonitorsChange(wParam, lParam, msg, hwnd) {
+	SetTimer(HandleMonitorsChange, -500) ; debounce
+}
+
+HandleMonitorsChange() {
+	count := MonitorGetCount()
+	pin := count != 1
+
+	for w in WithDetectHiddenWindows(WinGetList, "ahk_group AutoPin") {
+		if !IsNormalWindow(w)
+			continue
+
+		if pin {
+			VD.PinWindow(w)
+		} else {
+			VD.UnPinWindow(w)
+			VD.MoveWindowToDesktopNum(w, 1)
+		}
+	}
+}
