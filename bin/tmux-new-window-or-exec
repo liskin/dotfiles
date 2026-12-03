@@ -6,7 +6,7 @@ if [[ "${LESS-}" ]]; then
 fi
 
 if [[ $TMUX ]]; then
-	tmux new-window ${LESS+-e "LESS=$LESS"} ${GIT_DIR+-e "GIT_DIR=$GIT_DIR"} -- "$@"
+	tmux new-window ${LESS+-e "LESS=$LESS"} ${GIT_DIR+-e "GIT_DIR=$GIT_DIR"} -e COLORTERM="$COLORTERM" -- "$@"
 else
 	exec -- "$@"
 fi
