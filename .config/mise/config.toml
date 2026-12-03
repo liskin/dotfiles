@@ -47,6 +47,7 @@ credential_command = "gh auth token"
 "cargo:tokio-console" = "0.1.14"
 "cargo:weave-cli" = "0.5.2"
 "cargo:weave-driver" = "0.5.2"
+"cargo:wez/wiff" = { version = "rev:2ff3e7e9600b417b8b173571d5f0d696406d2eb9", crate = "wiff" }
 "github:ankitpokhrel/jira-cli" = "1.7.0"
 "github:chrishrb/go-grip" = "0.10.0"
 "github:cli/cli" = "2.103.2"
