@@ -1,0 +1,2 @@
+#!/bin/sh
+exec bwrap-pre-commit /usr/bin/pre-commit "$@"

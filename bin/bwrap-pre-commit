@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+
+# Inspired by:
+# - https://www.ezini.eu/blog/2026/python/sandboxing-pre-commit/
+# - https://salsa.debian.org/-/snippets/883
+
+set -eu -o pipefail
+
+# shellcheck source-path=..
+. "$HOME"/bin/.o
+
+bwrap_opts=()
+
+# Debian userspace
+bwrap_opts+=(
+	--ro-bind /usr{,}
+	--symlink {/usr,}/bin
+	--symlink {/usr,}/lib64
+	--symlink {/usr,}/lib
+	--proc /proc
+	--dev /dev
+	--tmpfs /tmp
+	${XDG_RUNTIME_DIR+--tmpfs "$XDG_RUNTIME_DIR"}
+)
+
+# working directory and .git if any
+bwrap_opts+=(
+	--bind "$PWD"{,}
+)
+[[ -d .git ]] && bwrap_opts+=(
+	--overlay-src "$PWD"/.git
+	--tmp-overlay "$PWD"/.git
+)
+
+# pre-commit cache
+mkdir -p ~/.cache/pre-commit
+bwrap_opts+=(
+	--bind ~/.cache/pre-commit{,}
+)
+
+# isolate as much as possible
+bwrap_opts+=(
+	--unshare-all
+	--new-session
+	--die-with-parent
+)
+
+# optionally allow network
+if [[ ${PRECOMMIT_NETWORK-} ]]; then
+	bwrap_opts+=(
+		--share-net
+		--ro-bind /etc/resolv.conf{,}
+		--ro-bind /etc/ssl/certs/ca-certificates.crt{,}
+	)
+else
+	oo "re-run with PRECOMMIT_NETWORK=1 if needed"
+fi
+
+o exec bwrap "${bwrap_opts[@]}" -- "$@"
