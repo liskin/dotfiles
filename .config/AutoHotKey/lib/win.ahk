@@ -68,12 +68,12 @@ WinGetListNormal(Monitor?) {
 ;}
 
 WinActivateMouse(WinTitle?) {
-	if !WinExist(WinTitle?)
+	if !(w := WinExist(WinTitle?))
 		return
 
-	WithWinDelay(-1, WinActivate)
+	WithWinDelay(-1, WinActivate, w)
 
-	WinGetPos(&X, &Y, &W, &H)
+	WinGetPos(&X, &Y, &W, &H, w)
 	WithCoordMode("Mouse", "Screen", MouseGetPos, &mX, &mY)
 	if !(mX >= X && mX < (X + W) && mY >= Y && mY < (Y + H))
 		WithCoordMode("Mouse", "Screen", MouseMove, X + W / 2, Y + H / 2, 0)
@@ -332,4 +332,20 @@ InsertionSort(A, LessThan := (a,b) => a < b) {
 		i += 1
 	}
 	return A
+}
+
+WinMoveToCentre(WinTitle, Monitor, fW, fH) {
+	if !(w := WinExist(WinTitle?))
+		return
+
+	MonitorGet(monitor, &mL, &mT, &mR, &mB)
+	mW := mR - mL
+	mH := mB - mT
+
+	wW := Round(mW * fW)
+	wH := Round(mH * fH)
+	wX := mL + Round((mW - wW) / 2)
+	wY := mT + Round((mH - wH) / 2)
+	WithWinDelay(-1, WinMove, wX, wY, wW, wH, w)
+	WinActivateMouse(w)
 }

@@ -6,10 +6,8 @@
 class Fzf {
 	static shell := ComObject("WScript.Shell")
 
-	static Pick(Options) {
+	static Pick(Options, fW := 0.3, fH := 0.3) {
 		monitor := GetMonitorByMouse()
-		if monitor
-			MonitorGet(monitor, &mL, &mT, &mR, &mB)
 
 		fzf := this.shell.Exec(EnvGet("USERPROFILE") . "\bin\fzf.exe")
 		for opt in Options {
@@ -17,17 +15,9 @@ class Fzf {
 		}
 		fzf.StdIn.Close()
 
-		if WinWait("\bin\fzf.exe", , 5) {
+		if monitor && (w := WinWait("\bin\fzf.exe", , 5)) {
 			sleep 100 ; let FancyZones move the window first
-
-			monitorWidth := mR - mL
-			monitorHeight := mB - mT
-			windowWidth := Round(monitorWidth * 0.3)
-			windowHeight := Round(monitorHeight * 0.5)
-			windowX := mL + Round((monitorWidth - windowWidth) / 2)
-			windowY := mT + Round((monitorHeight - windowHeight) / 2)
-			WinMove windowX, windowY, windowWidth, windowHeight
-			WinActivateMouse()
+			WinMoveToCentre(w, monitor, fW, fH)
 		}
 
 		return fzf.StdOut.ReadLine()
