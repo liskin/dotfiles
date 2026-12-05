@@ -3,7 +3,7 @@ include ~/_wsl_only.mk
 .PHONY: all
 all: sync
 
-FILES=$(wildcard *.ahk lib/*.ahk)
+FILES=$(wildcard *.ahk lib/*.ahk bin/*.ahk)
 
 .PHONY: sync
 sync:

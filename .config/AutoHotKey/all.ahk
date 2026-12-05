@@ -4,7 +4,7 @@
 ProcessSetPriority "H"
 
 ; fix DPI scaling issues (mouse/window pos/size)
-DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
+#Include "lib/dpi.ahk"
 
 ; deps
 #Include "lib/Acc.ahk"

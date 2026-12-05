@@ -1,8 +1,8 @@
 #Requires AutoHotkey v2.0
 
 ; Win+Space - PowerToys FancyZones editor (layout switcher)
-#Space::Send "+#``"
-; #Space::return ; disable keyboard layout switching
+#Space::Run(A_ScriptDir . "\bin\layout-switch.ahk")
++#Space::Send "+#``"
 
 ; Win+M - minimise active
 ; Shift+Win+M - minimise all

@@ -76,7 +76,7 @@ WinActivateMouse(WinTitle?) {
 	WinGetPos(&X, &Y, &W, &H)
 	WithCoordMode("Mouse", "Screen", MouseGetPos, &mX, &mY)
 	if !(mX >= X && mX < (X + W) && mY >= Y && mY < (Y + H))
-		WithCoordMode("Mouse", "Screen", MouseMove, X + W / 2, Y + H / 2)
+		WithCoordMode("Mouse", "Screen", MouseMove, X + W / 2, Y + H / 2, 0)
 }
 
 GetMonitorByPos(X, Y, WorkArea?) {
