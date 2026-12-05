@@ -42,7 +42,19 @@ vim.api.nvim_create_user_command('Present', function()
 	vim.cmd.Presenting()
 end, {})
 
-local function configure_slide_buffer(_buf, win)
+local function resize_slide_window(win)
+	local c = vim.api.nvim_win_get_config(win)
+	vim.api.nvim_win_set_config(win, {
+		relative = 'editor',
+		row = 2,
+		col = c.col,
+	})
+end
+
+local presenting_configure_slide_buffer = presenting.config.configure_slide_buffer
+local function configure_slide_buffer(buf, win)
+	presenting_configure_slide_buffer(buf, win)
+
 	vim.wo[win].wrap = false
 	vim.wo[win].conceallevel = 2
 	vim.wo[win].concealcursor = 'n'
@@ -53,12 +65,7 @@ local function configure_slide_buffer(_buf, win)
 		'@markup.raw.block:PresentingMarkupRawBlock',
 	}, ',')
 
-	local c = vim.api.nvim_win_get_config(win)
-	vim.api.nvim_win_set_config(win, {
-		relative = 'editor',
-		row = 2,
-		col = c.col,
-	})
+	resize_slide_window(win)
 end
 
 local function quit()
@@ -93,10 +100,15 @@ presenting.setup {
 		end,
 		['q'] = quit,
 	},
-	configure_slide_buffer = lspconfig.util.add_hook_after(presenting.config.configure_slide_buffer,
-		configure_slide_buffer),
+	configure_slide_buffer = configure_slide_buffer,
 }
 
-presenting.resize = lspconfig.util.add_hook_after(presenting.resize, function()
-	configure_windows()
-end)
+presenting.resize = (function(orig)
+	return function()
+		orig()
+		local s = Presenting._state
+		if s and s.slide_win and vim.api.nvim_win_is_valid(s.slide_win) then
+			resize_slide_window(s.slide_win)
+		end
+	end
+end)(presenting.resize)
