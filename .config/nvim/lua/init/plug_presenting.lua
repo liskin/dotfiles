@@ -81,6 +81,36 @@ local function quit()
 	end
 end
 
+local function jump(n)
+	if n == 1 then
+		presenting.first()
+	else
+		presenting._state.slide = n - 1
+		presenting.next()
+	end
+end
+
+local function select_slide()
+	vim.ui.select(presenting._state.slides, {
+		prompt = 'Select slide:',
+		format_item = function(slide)
+			return vim.split(slide, '\n')[1]
+		end,
+		preview_item = function(slide)
+			local buf = vim.api.nvim_create_buf(false, true)
+			local lines = vim.split(slide, '\n', { plain = true, trimempty = true })
+			vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+			vim.bo[buf].bufhidden = 'wipe'
+			vim.bo[buf].filetype = 'markdown'
+			return { buf = buf }
+		end,
+	}, function(_, n)
+		if n then
+			jump(n)
+		end
+	end)
+end
+
 presenting.setup {
 	options = {
 		width = 80,
@@ -90,6 +120,7 @@ presenting.setup {
 		['l'] = {},
 		['n'] = {},
 		['p'] = {},
+		['q'] = quit,
 		['<Home>'] = presenting.first,
 		['<End>'] = presenting.last,
 		['<PageUp>'] = presenting.prev,
@@ -98,7 +129,7 @@ presenting.setup {
 		['<Tab>'] = function()
 			plug_hop_ts.text_objects({'markup.link.label', 'markup.link.url'})
 		end,
-		['q'] = quit,
+		['<C-T>'] = select_slide,
 	},
 	configure_slide_buffer = configure_slide_buffer,
 }
