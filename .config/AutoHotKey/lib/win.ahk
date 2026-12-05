@@ -349,3 +349,18 @@ WinMoveToCentre(WinTitle, Monitor, fW, fH) {
 	WithWinDelay(-1, WinMove, wX, wY, wW, wH, w)
 	WinActivateMouse(w)
 }
+
+RunMoveToCentre(Target, fW := 0.5, fH := 0.5, ExpectedProcessName?) {
+	monitor := GetMonitorByMouse()
+	w := WinExist("A")
+
+	Run(Target)
+
+	if monitor && w && WinWaitNotActive(w, , 5) {
+		w := WinExist("A")
+		if !IsSet(ExpectedProcessName) || WinGetProcessName(w) == ExpectedProcessName {
+			sleep 100 ; let FancyZones move the window first
+			WinMoveToCentre(w, monitor, fW, fH)
+		}
+	}
+}

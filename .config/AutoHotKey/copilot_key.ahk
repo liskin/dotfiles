@@ -34,5 +34,5 @@ LShiftCountDown := 0
 	else if !lWin && lShift
 		Send "{PrintScreen}" ; TODO: flameshot instead
 	else if lWin && lShift
-		Run "wt.exe --profile Debian" ; TODO: untiled window
+		RunMoveToCentre("wt.exe --profile Debian", , , "WindowsTerminal.exe") ; Terminal - WSL - untiled (centred)
 }
