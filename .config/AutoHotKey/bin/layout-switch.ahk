@@ -7,16 +7,17 @@
 ; lib
 #Include "../lib/fzf.ahk"
 
-layouts := [
-	"tiled",
-	"tiled-focus",
-	"grid",
-	"grid-focus",
-]
+layouts := Map(
+	"tiled", 1,
+	"tiled-focus", 2,
+	"grid", 3,
+	"grid-focus", 4,
+)
 
-switch Fzf.Pick(layouts) {
-	case "tiled": Send "^!#1"
-	case "tiled-focus": Send "^!#2"
-	case "grid": Send "^!#3"
-	case "grid-focus": Send "^!#4"
-}
+names := []
+for l in layouts
+	names.Push(l)
+
+selected := Fzf.Pick(names)
+if selected
+	Send("^!#" . layouts[selected])
