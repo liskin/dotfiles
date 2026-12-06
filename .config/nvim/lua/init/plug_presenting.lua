@@ -63,6 +63,8 @@ local function configure_slide_buffer(buf, win)
 		'@markup.raw.block:PresentingMarkupRawBlock',
 	}, ',')
 
+	vim.w[win].airline_disable_statusline = 1
+
 	resize_slide_window(win)
 end
 
