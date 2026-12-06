@@ -65,7 +65,16 @@ fzf_lua.setup {
 		},
 	},
 
-	ui_select = {},
+	ui_select = function(ui_opts, _items)
+		if ui_opts.kind == "presenting.nvim" and ui_opts.__locate_pos then
+			return {
+				locate = true,
+				__locate_pos = ui_opts.__locate_pos,
+			}
+		end
+
+		return {}
+	end,
 }
 
 vim.keymap.set('n', 'gX', fzf_lua.lsp_finder, { desc = "fzf lsp_finder" })

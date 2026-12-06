@@ -16,8 +16,6 @@ end
 local restore_opts
 
 vim.api.nvim_create_user_command('Present', function()
-	require('lz.n').trigger_load('hop.nvim')
-
 	do
 		local guicursor = vim.o.guicursor
 		local cmdheight = vim.o.cmdheight
@@ -104,6 +102,8 @@ local function select_slide()
 			vim.bo[buf].filetype = 'markdown'
 			return { buf = buf }
 		end,
+		kind = "presenting.nvim",
+		__locate_pos = presenting._state.slide,
 	}, function(_, n)
 		if n then
 			jump(n)
