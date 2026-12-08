@@ -432,7 +432,11 @@ def cli_sync(debug, cache, base, draft, chain, list_commits, yes, branches) -> N
         DISK_CACHE.get = lambda ley, default=None, **kwargs: default
 
     if not branches:
-        branches = ["refs/heads/*--ghstack--*"]
+        branches = [
+            "refs/heads/*--ghstack--*",
+            "refs/heads/*/*--ghstack--*",
+            "refs/heads/*/*/*--ghstack--*",
+        ]
 
     base = git_rev_parse_sym_full(base)
     ref_parents_topo = git_branch_graph(branches, base=base)
@@ -547,8 +551,12 @@ def cli_branch_create(start_point):
 
     # If any branch with --ghstack-- in its name points at start_point, nothing to do.
     for _commit, ref in git_for_each_ref(
-        # FIXME: *--ghstack--* doesn't match branches with / in their name
-        [f"--points-at={start_point}", "refs/heads/*--ghstack--*"]
+        [
+            f"--points-at={start_point}",
+            "refs/heads/*--ghstack--*",
+            "refs/heads/*/*--ghstack--*",
+            "refs/heads/*/*/*--ghstack--*",
+        ]
     ):
         return
 
@@ -558,8 +566,13 @@ def cli_branch_create(start_point):
     candidate_branches = [
         ref
         for _commit, ref in git_for_each_ref(
-            # FIXME: *--ghstack--* doesn't match branches with / in their name
-            [f"--contains={start_point}", "--exclude=refs/heads/*--ghstack--*", "refs/heads"]
+            [
+                f"--contains={start_point}",
+                "--exclude=refs/heads/*--ghstack--*",
+                "--exclude=refs/heads/*/*--ghstack--*",
+                "--exclude=refs/heads/*/*/*--ghstack--*",
+                "refs/heads",
+            ]
         )
     ]
     best_branch = None
