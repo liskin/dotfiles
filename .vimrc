@@ -414,6 +414,18 @@ let g:VM_mouse_mappings = 1
 
 " vim-sleuth {{{2
 let g:sleuth_gitcommit_heuristics = 0
+function! ExcludeBufferFromDiscovery(path, src)
+	if a:src ==# 'sleuth'
+		let bufnr = bufnr(a:path)
+		if bufnr != -1 && getbufvar(bufnr, 'editorconfig') ==# v:false
+			return '1'
+		endif
+	endif
+	return ''
+endfunction
+" FIXME: drop vim-sleuth in favor of guess-indent.nvim or indent-o-matic as
+" vim-sleuth is not maintained anymore and conflicts with neovim's own
+" editorconfig implementation
 
 " snippets {{{2
 let g:snips_name = 'Tomáš Janoušek'
