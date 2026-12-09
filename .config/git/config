@@ -51,6 +51,7 @@
 [rebase]
 	autoSquash = true
 	autoStash = true
+	rebaseMerges = true
 	updateRefs = true
 [branch]
 	autosetuprebase = always
