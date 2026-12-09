@@ -78,3 +78,7 @@ function uv {
 function jira {
 	LESS="$LESS -R" command jira "$@"
 }
+
+function viman {
+	vim -c "hide Man $*"
+}
