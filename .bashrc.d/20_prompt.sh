@@ -35,7 +35,8 @@ function __col1_ps1 {
 # detect if we aren't the process group and session leader
 function __nested_ps1 {
 	if [[ $(ps -o pgrp=,sid= $$) != *( )"$$"*( )"$$"*( ) ]]; then
-		echo '(nested) '
+		# shellcheck disable=2028
+		echo $'\001\033[38;5;247m\002(nested) '
 	fi
 }
 
@@ -43,7 +44,7 @@ PROMPT_COMMAND+=(__lastexit_save_ps1)
 # shellcheck disable=SC2034
 function __lastexit_save_ps1 { __lastexit_ps1=$?; }
 
-PS1='$(__col1_ps1)$(__nested_ps1)\[\033[48;5;053m\033[01;$(( __lastexit_ps1 ? 31 : 32 ))m\][\u'${__groups_ps1}'@\h\[\033[01;36m\]$(__git_ps1 " ($(git repo-name):%s)")\[\033[01;33m\] \W]\$\[\033[00m\] '
+PS1='$(__col1_ps1)\[\033[48;5;053m$(__nested_ps1)\033[01;$(( __lastexit_ps1 ? 31 : 32 ))m\][\u'${__groups_ps1}'@\h\[\033[01;36m\]$(__git_ps1 " ($(git repo-name):%s)")\[\033[01;33m\] \W]\$\[\033[00m\] '
 
 unset __groups_ps1
 
