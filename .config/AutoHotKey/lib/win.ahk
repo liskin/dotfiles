@@ -357,6 +357,7 @@ RunMoveToCentre(Target, fW := 0.5, fH := 0.5, ExpectedProcessName?) {
 	Run(Target)
 
 	if monitor && w && WinWaitNotActive(w, , 5) {
+		sleep 100 ; wait for the window to appear
 		w := WinExist("A")
 		if !IsSet(ExpectedProcessName) || WinGetProcessName(w) == ExpectedProcessName {
 			sleep 100 ; let FancyZones move the window first
