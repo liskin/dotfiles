@@ -20,15 +20,9 @@ function trailers-auto {
 	fi
 }
 
-function in-rebase {
-	local f
-	f=$(git rev-parse --git-path rebase-merge) || return
-	[[ -e "$f" ]]
-}
-
 case "${2-}" in
 	""|message|template|commit)
-		if ! in-rebase || [[ ${_LISKIN_BRANCHTRAILERS_REBASE_OK-} ]]; then
+		if git not-in-rebase || [[ ${_LISKIN_BRANCHTRAILERS_REBASE_OK-} ]]; then
 			trailers-auto "$1"
 		fi
 		;;

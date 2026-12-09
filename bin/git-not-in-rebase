@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -eu
+
+f1=$(git rev-parse --git-path rebase-merge) || return
+f2=$(git rev-parse --git-path rebase-apply) || return
+[[ ! -e "$f1" && ! -e "$f2" ]]
