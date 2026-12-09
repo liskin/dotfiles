@@ -4,11 +4,16 @@
 
 from PIL import Image
 
-img = Image.new("RGB", (5, 5), (0, 0, 0))
+mod = 15
+red = 24
+green = 24
+blue = 24
 
-for y in range(5):
-    for x in range(5):
+img = Image.new("RGB", (mod, mod), (0, 0, 0))
+
+for y in range(mod):
+    for x in range(mod):
         if x == 0 or y == 0:
-            img.putpixel((x, y), (0, 32, 0))
+            img.putpixel((x, y), (red, green, blue))
 
-img.save("fbsetroot_mod5.png")
+img.save(f"fbsetroot_mod{mod}_{red:02x}{green:02x}{blue:02x}.png")
