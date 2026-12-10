@@ -454,3 +454,5 @@ if &t_Co >= 256 || has('gui_running')
 endif
 
 delcommand HiU
+
+let g:limelight_conceal_guifg = s:urxvt[g:limelight_conceal_ctermfg]

@@ -20,14 +20,23 @@ vim.api.nvim_create_user_command('Present', function()
 		local guicursor = vim.o.guicursor
 		local cmdheight = vim.o.cmdheight
 		local winborder = vim.o.winborder
+		local limelight_conceal_ctermfg = vim.g.limelight_conceal_ctermfg
+
 		restore_opts = function()
 			vim.o.guicursor = guicursor
 			vim.o.cmdheight = cmdheight
 			vim.o.winborder = winborder
+
+			vim.g.limelight_conceal_ctermfg = limelight_conceal_ctermfg
+			vim.cmd.colorscheme(vim.g.colors_name)
 		end
+
 		vim.o.guicursor = 'a:hor1'
 		vim.o.cmdheight = 0
 		vim.o.winborder = ''
+
+		vim.g.limelight_conceal_ctermfg = 235
+		vim.cmd.colorscheme(vim.g.colors_name)
 	end
 
 	if present_in_argv() then
@@ -132,6 +141,7 @@ presenting.setup {
 			plug_hop_ts.text_objects({'markup.link.label', 'markup.link.url'})
 		end,
 		['<C-T>'] = select_slide,
+		['<Leader>zz'] = function() vim.cmd('Limelight!!') end,
 	},
 	configure_slide_buffer = configure_slide_buffer,
 }
