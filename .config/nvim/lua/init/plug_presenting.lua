@@ -90,13 +90,40 @@ local function quit()
 	end
 end
 
-local function jump(n)
+local Nav = {}
+
+function Nav.cur()
+	return presenting._state.slide
+end
+
+function Nav.max()
+	return Presenting._state.n_slides
+end
+
+function Nav.jump(n)
+	n = math.max(1, math.min(n, Nav.max()))
 	if n == 1 then
 		presenting.first()
 	else
 		presenting._state.slide = n - 1
 		presenting.next()
 	end
+end
+
+function Nav.first()
+	Nav.jump(1)
+end
+
+function Nav.last()
+	Nav.jump(Nav.max())
+end
+
+function Nav.next()
+	Nav.jump(Nav.cur() + 1)
+end
+
+function Nav.prev()
+	Nav.jump(Nav.cur() - 1)
 end
 
 local function select_slide()
@@ -117,7 +144,7 @@ local function select_slide()
 		__locate_pos = presenting._state.slide,
 	}, function(_, n)
 		if n then
-			jump(n)
+			Nav.jump(n)
 		end
 	end)
 end
@@ -132,10 +159,10 @@ presenting.setup {
 		['n'] = {},
 		['p'] = {},
 		['q'] = quit,
-		['<Home>'] = presenting.first,
-		['<End>'] = presenting.last,
-		['<PageUp>'] = presenting.prev,
-		['<PageDown>'] = presenting.next,
+		['<Home>'] = Nav.first,
+		['<End>'] = Nav.last,
+		['<PageUp>'] = Nav.prev,
+		['<PageDown>'] = Nav.next,
 		['<CR>'] = follow_md_links.follow_link,
 		['<Tab>'] = function()
 			plug_hop_ts.text_objects({'markup.link.label', 'markup.link.url'})
