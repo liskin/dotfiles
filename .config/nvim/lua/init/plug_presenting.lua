@@ -77,6 +77,11 @@ local function configure_slide_buffer(buf, win)
 	resize_slide_window(win)
 end
 
+local function slide_change_hook(_cur, _old)
+	-- cursor to the top
+	vim.api.nvim_win_set_cursor(Presenting._state.slide_win, {1, 0})
+end
+
 local function quit()
 	if restore_opts then
 		restore_opts()
@@ -101,6 +106,7 @@ function Nav.max()
 end
 
 function Nav.jump(n)
+	local old = Nav.cur()
 	n = math.max(1, math.min(n, Nav.max()))
 	if n == 1 then
 		presenting.first()
@@ -108,6 +114,7 @@ function Nav.jump(n)
 		presenting._state.slide = n - 1
 		presenting.next()
 	end
+	slide_change_hook(n, old)
 end
 
 function Nav.first()
