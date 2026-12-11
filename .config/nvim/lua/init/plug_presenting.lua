@@ -61,7 +61,11 @@ local presenting_configure_slide_buffer = presenting.config.configure_slide_buff
 local function configure_slide_buffer(buf, win)
 	presenting_configure_slide_buffer(buf, win)
 
-	vim.wo[win].wrap = false
+	if vim.fn.has("nvim-0.13") == 1 then
+		vim.wo[win].showbreak = 'NONE'
+	else
+		vim.wo[win].wrap = false
+	end
 	vim.wo[win].conceallevel = 2
 	vim.wo[win].concealcursor = 'n'
 	vim.wo[win].cursorline = true
