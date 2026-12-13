@@ -12,42 +12,6 @@ if present_in_argv() then
 	vim.g.lsp_disabled = 1
 end
 
-local restore_opts
-
-vim.api.nvim_create_user_command('Present', function()
-	do
-		local guicursor = vim.o.guicursor
-		local cmdheight = vim.o.cmdheight
-		local winborder = vim.o.winborder
-		local limelight_conceal_ctermfg = vim.g.limelight_conceal_ctermfg
-
-		restore_opts = function()
-			vim.o.guicursor = guicursor
-			vim.o.cmdheight = cmdheight
-			vim.o.winborder = winborder
-
-			vim.g.limelight_conceal_ctermfg = limelight_conceal_ctermfg
-			vim.cmd.colorscheme(vim.g.colors_name)
-		end
-
-		vim.o.guicursor = 'a:hor1'
-		vim.o.cmdheight = 0
-		vim.o.winborder = ''
-
-		vim.g.limelight_conceal_ctermfg = 235
-		vim.cmd.colorscheme(vim.g.colors_name)
-	end
-
-	if present_in_argv() then
-		vim.cmd.cd(vim.fn.expand('%:p:h'))
-
-		vim.keymap.set('n', 'gx', follow_md_links.follow_link)
-	end
-
-	presenting.config.options.footer_text = vim.fn.expand('%:t')
-	vim.cmd.Presenting()
-end, {})
-
 local function resize_slide_window(win)
 	local c = vim.api.nvim_win_get_config(win)
 	vim.api.nvim_win_set_config(win, {
@@ -67,7 +31,7 @@ local function configure_slide_buffer(buf, win)
 		vim.wo[win].wrap = false
 	end
 	vim.wo[win].conceallevel = 2
-	vim.wo[win].concealcursor = 'n'
+	vim.wo[win].concealcursor = 'nvc'
 	vim.wo[win].cursorline = true
 	vim.wo[win].winhighlight = table.concat({
 		'NormalFloat:Normal',
@@ -83,7 +47,17 @@ end
 local function slide_change_hook(_cur, _old)
 	-- cursor to the top
 	vim.api.nvim_win_set_cursor(Presenting._state.slide_win, {1, 0})
+
+	-- enable Limelight for slides containing `<!-- presenting: limelight -->`
+	local lines = vim.api.nvim_buf_get_lines(Presenting._state.slide_buf, 0, -1, false)
+	if vim.tbl_contains(lines, '<!-- presenting: limelight -->') then
+		vim.cmd('Limelight')
+	else
+		vim.cmd('Limelight!')
+	end
 end
+
+local restore_opts
 
 local function quit()
 	if restore_opts then
@@ -192,3 +166,40 @@ presenting.resize = (function(orig)
 		end
 	end
 end)(presenting.resize)
+
+vim.api.nvim_create_user_command('Present', function()
+	do
+		local guicursor = vim.o.guicursor
+		local cmdheight = vim.o.cmdheight
+		local winborder = vim.o.winborder
+		local limelight_conceal_ctermfg = vim.g.limelight_conceal_ctermfg
+
+		restore_opts = function()
+			vim.o.guicursor = guicursor
+			vim.o.cmdheight = cmdheight
+			vim.o.winborder = winborder
+
+			vim.g.limelight_conceal_ctermfg = limelight_conceal_ctermfg
+			vim.cmd.colorscheme(vim.g.colors_name)
+		end
+
+		vim.o.guicursor = 'a:hor1'
+		vim.o.cmdheight = 0
+		vim.o.winborder = ''
+
+		vim.g.limelight_conceal_ctermfg = 235
+		vim.cmd.colorscheme(vim.g.colors_name)
+	end
+
+	if present_in_argv() then
+		vim.cmd.cd(vim.fn.expand('%:p:h'))
+
+		vim.keymap.set('n', 'gx', follow_md_links.follow_link)
+	end
+
+	presenting.config.options.footer_text = vim.fn.expand('%:t')
+	vim.cmd.Presenting()
+	vim.schedule(function()
+		slide_change_hook(presenting._state.slide, nil)
+	end)
+end, {})
