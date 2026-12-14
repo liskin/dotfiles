@@ -184,6 +184,7 @@ vim.api.nvim_create_user_command('Present', function()
 		local cmdheight = vim.o.cmdheight
 		local winborder = vim.o.winborder
 		local limelight_conceal_ctermfg = vim.g.limelight_conceal_ctermfg
+		local limelight_bop = vim.g.limelight_bop
 
 		restore_opts = function()
 			vim.o.guicursor = guicursor
@@ -192,6 +193,8 @@ vim.api.nvim_create_user_command('Present', function()
 
 			vim.g.limelight_conceal_ctermfg = limelight_conceal_ctermfg
 			vim.cmd.colorscheme(vim.g.colors_name)
+
+			vim.g.limelight_bop = limelight_bop
 		end
 
 		vim.o.guicursor = 'a:hor1'
@@ -200,6 +203,8 @@ vim.api.nvim_create_user_command('Present', function()
 
 		vim.g.limelight_conceal_ctermfg = 235
 		vim.cmd.colorscheme(vim.g.colors_name)
+
+		vim.g.limelight_bop = '\\%^'
 	end
 
 	if present_in_argv() then
