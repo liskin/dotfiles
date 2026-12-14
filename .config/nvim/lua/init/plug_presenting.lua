@@ -133,6 +133,15 @@ local function select_slide()
 	end)
 end
 
+local function jump_paragraph(direction)
+	vim.cmd("normal! " .. (direction > 0 and '}' or '{'))
+
+	-- move to the first non-empty line of the paragraph
+	while vim.fn.getline('.') == '' and vim.fn.line('.') > 1 and vim.fn.line('.') < vim.fn.line('$') do
+		vim.cmd("normal! " .. (direction > 0 and 'j' or 'k'))
+	end
+end
+
 presenting.setup {
 	options = {
 		width = 80,
@@ -153,6 +162,8 @@ presenting.setup {
 		end,
 		['<C-T>'] = select_slide,
 		['<Leader>zz'] = function() vim.cmd('Limelight!!') end,
+		['{'] = function() jump_paragraph(-1) end,
+		['}'] = function() jump_paragraph(1) end,
 	},
 	configure_slide_buffer = configure_slide_buffer,
 }
