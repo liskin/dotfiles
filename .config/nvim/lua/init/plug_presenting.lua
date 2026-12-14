@@ -17,7 +17,7 @@ local function resize_slide_window(win)
 	local c = vim.api.nvim_win_get_config(win)
 	vim.api.nvim_win_set_config(win, {
 		relative = 'editor',
-		row = 2,
+		row = 1,
 		col = c.col,
 	})
 end
@@ -145,7 +145,7 @@ end
 
 presenting.setup {
 	options = {
-		width = 80,
+		width = math.min(80, math.floor(vim.o.columns * 0.8)),
 	},
 	keymaps = {
 		['f'] = {},
