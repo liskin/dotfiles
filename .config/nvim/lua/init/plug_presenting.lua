@@ -208,7 +208,7 @@ vim.api.nvim_create_user_command('Present', function()
 		vim.o.cmdheight = 0
 		vim.o.winborder = ''
 
-		vim.g.limelight_conceal_ctermfg = 235
+		vim.g.limelight_conceal_ctermfg = 233
 		vim.cmd.colorscheme(vim.g.colors_name)
 
 		vim.g.limelight_bop = '\\%^'
