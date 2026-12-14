@@ -3,6 +3,7 @@
 local presenting = require'presenting'
 local follow_md_links = require'init.lib.follow_md_links'
 local plug_hop_ts = require'init.lib.hop_treesitter_objects'
+local fzf_lua = require'fzf-lua'
 
 local function present_in_argv()
 	return vim.tbl_contains(vim.v.argv, '-c') and vim.tbl_contains(vim.v.argv, 'Present')
@@ -185,6 +186,10 @@ vim.api.nvim_create_user_command('Present', function()
 		local winborder = vim.o.winborder
 		local limelight_conceal_ctermfg = vim.g.limelight_conceal_ctermfg
 		local limelight_bop = vim.g.limelight_bop
+		local fzf_backdrop = vim.tbl_get(fzf_lua.config.setup_opts, 'winopts', 'backdrop')
+		if fzf_backdrop == nil then
+			fzf_backdrop = vim.tbl_get(fzf_lua.config.defaults, 'winopts', 'backdrop')
+		end
 
 		restore_opts = function()
 			vim.o.guicursor = guicursor
@@ -195,6 +200,8 @@ vim.api.nvim_create_user_command('Present', function()
 			vim.cmd.colorscheme(vim.g.colors_name)
 
 			vim.g.limelight_bop = limelight_bop
+
+			fzf_lua.setup { winopts = { backdrop = fzf_backdrop } }
 		end
 
 		vim.o.guicursor = 'a:hor1'
@@ -205,6 +212,8 @@ vim.api.nvim_create_user_command('Present', function()
 		vim.cmd.colorscheme(vim.g.colors_name)
 
 		vim.g.limelight_bop = '\\%^'
+
+		fzf_lua.setup { winopts = { backdrop = 0 } }
 	end
 
 	if present_in_argv() then
