@@ -111,7 +111,8 @@ local function outline()
 		vim.cmd.lclose()
 		fzf_lua.loclist({
 			fzf_opts = {
-				["--with-nth"] = "3..", -- hide file names (they're all the same)
+				-- hide file names, lines and columns to preserve meaningful indentation
+				["--with-nth"] = "5..",
 			},
 		})
 	end
