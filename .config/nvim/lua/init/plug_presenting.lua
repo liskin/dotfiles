@@ -143,6 +143,15 @@ local function jump_paragraph(direction)
 	end
 end
 
+local function reload()
+	local cur = Nav.cur()
+	presenting.quit()
+	vim.cmd.Presenting()
+	vim.schedule(function()
+		Nav.jump(cur)
+	end)
+end
+
 presenting.setup {
 	options = {
 		width = math.min(80, math.floor(vim.o.columns * 0.8)),
@@ -153,6 +162,7 @@ presenting.setup {
 		['n'] = {},
 		['p'] = {},
 		['q'] = quit,
+		['R'] = reload,
 		['<Home>'] = Nav.first,
 		['<End>'] = Nav.last,
 		['<PageUp>'] = Nav.prev,
