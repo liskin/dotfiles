@@ -19,6 +19,7 @@ local function resize_slide_window(win)
 		relative = 'editor',
 		row = 1,
 		col = c.col,
+		height = vim.o.lines - 3,
 	})
 end
 
