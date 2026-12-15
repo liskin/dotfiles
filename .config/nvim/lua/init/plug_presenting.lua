@@ -40,6 +40,9 @@ local function configure_slide_buffer(buf, win)
 		'@markup.raw.block:PresentingMarkupRawBlock',
 	}, ',')
 
+	-- breakindent for quotes as well
+	vim.bo[buf].formatlistpat = vim.bo[buf].formatlistpat:gsub("%[%-%*%+%]", "[-*+>]")
+
 	vim.w[win].airline_disable_statusline = 1
 
 	resize_slide_window(win)
