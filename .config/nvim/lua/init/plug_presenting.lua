@@ -115,7 +115,11 @@ local function select_slide()
 	vim.ui.select(presenting._state.slides, {
 		prompt = 'Select slide:',
 		format_item = function(slide)
-			return vim.split(slide, '\n')[1]
+			local heading = vim.split(slide, '\n')[1]
+			local indented = heading:gsub("^(#+) ", function(hashes)
+				return string.rep("  ", #hashes - 1)
+			end)
+			return indented
 		end,
 		preview_item = function(slide)
 			local buf = vim.api.nvim_create_buf(false, true)
