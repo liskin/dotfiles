@@ -45,6 +45,11 @@ local function configure_slide_buffer(buf, win)
 
 	vim.w[win].airline_disable_statusline = 1
 
+	-- conceal ZWNJ (we need before ^# in code listings)
+	vim.api.nvim_buf_call(buf, function()
+		vim.cmd.syntax('match ZeroWidthNonJoiner "[\\u200b]" conceal')
+	end)
+
 	resize_slide_window(win)
 end
 
