@@ -212,6 +212,8 @@ vim.api.nvim_create_user_command('Present', function()
 			vim.g.limelight_bop = limelight_bop
 
 			fzf_lua.setup { winopts = { backdrop = fzf_backdrop } }
+
+			vim.cmd.DoMatchParen()
 		end
 
 		vim.o.guicursor = 'a:hor1'
@@ -224,6 +226,8 @@ vim.api.nvim_create_user_command('Present', function()
 		vim.g.limelight_bop = '\\%^'
 
 		fzf_lua.setup { winopts = { backdrop = 0 } }
+
+		vim.cmd.NoMatchParen()
 	end
 
 	if present_in_argv() then
