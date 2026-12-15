@@ -175,6 +175,7 @@ presenting.setup {
 		['<Leader>zz'] = function() vim.cmd('Limelight!!') end,
 		['{'] = function() jump_paragraph(-1) end,
 		['}'] = function() jump_paragraph(1) end,
+		['<Space>'] = function() jump_paragraph(1) end,
 	},
 	configure_slide_buffer = configure_slide_buffer,
 }
