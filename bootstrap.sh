@@ -50,21 +50,22 @@ fi
 [[ "${CODESPACES-}" == true ]] && codespaces=: || codespaces=
 [[ "$(systemd-detect-virt || :)" == "wsl" ]] && wsl=: || wsl=
 
-if [[ $root && $wsl ]]; then
-	branch="root-wsl"; worktree=/
-elif [[ $root ]]; then
-	branch=root; worktree=/
-elif [[ $codespaces ]]; then
-	branch=codespaces; worktree=~
+if [[ $root ]]; then
+	dotfiles=/usr/src/dotfiles.git
+	worktree=/
+	branch=root
+	[[ $wsl ]] && branch="root-wsl"
 else
-	branch=home; worktree=~
+	dotfiles=~/src/dotfiles.git
+	worktree=~
+	branch=home
+	[[ $codespaces ]] && branch=codespaces
 fi
 
 : "${GITHUB_USERNAME:=liskin}"
 
-dotfiles=~/src/dotfiles.git
 [[ -e "$dotfiles" ]] && o rm -rI "$dotfiles"
-o mkdir -p ~/src
+o mkdir -p "$(dirname "$dotfiles")"
 o git clone --no-checkout -b "$branch" --separate-git-dir="$dotfiles" https://github.com/"$GITHUB_USERNAME"/dotfiles.git "$(mktemp -d)"
 
 function git-dotfiles { git -C "$dotfiles" "$@"; }
