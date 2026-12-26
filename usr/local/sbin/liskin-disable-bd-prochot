@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-# XXX: https://github.com/fralapo/Disable-BD-PROCHOT-on-LINUX
-
-set -eu
-
-cur=$(rdmsr -p 0 0x1FC)
-new=$(( 16#$cur & ~1 ))
-wrmsr 0x1FC "$(printf 0x%x "$new")"
